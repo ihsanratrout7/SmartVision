@@ -1,0 +1,19 @@
+SMARTVISION - DYNAMIC RATE CONTROL TEST
+
+Test: Producer dynamic rate control
+Configured rate: 20 events/second
+Messages sent: 1198
+Elapsed time: 59.90 seconds
+Actual average rate: 20.00 events/second
+
+Messages per Kafka partition:
+Partition 0: 269
+Partition 1: 495
+Partition 2: 434
+
+Result: SUCCESS
+
+The producer successfully published 1198 messages
+at the configured rate of 20 events per second.
+The rate was controlled dynamically through MongoDB
+using the Streamlit dashboard.
