@@ -1,0 +1,37 @@
+
+SMARTVISION - BLOOM FILTER EVALUATION
+Input file: ../data/processed/events_pie.jsonl
+
+Dataset:
+Total events: 242628
+Exact unique keys: 3052
+Repeated events: 239576
+
+Stream-style duplicate screening (same ordered input):
+Exact HashSet new keys: 3052
+Exact HashSet execution time (ms): 36.452172
+Bloom-reported new keys: 3052
+Bloom execution time (ms): 31.579494
+Unique-key difference (Bloom minus exact): 0
+
+False-positive experiment (independent negative queries):
+Bloom capacity: 1000000
+Target false positive probability: 0.01
+Negative queries tested: 100000
+False positives: 0
+Measured false positive rate: 0.0%
+Negative-query test time (ms): 42.120916
+
+Theoretical Bloom bit-array:
+Estimated bits: 9585058
+Estimated size (MiB): 1.1426279544830322
+
+Method and interpretation:
+- Exact and Bloom screening process the same ordered event keys.
+- Both timed passes perform membership checks and insert only keys classified as new.
+- Bloom false positives can cause a genuinely new key to be treated as already seen.
+- The independent false-positive experiment queries 100000 synthetic keys with a reserved prefix after inserting the dataset keys.
+- The measured false-positive rate is workload/configuration-specific; it is an estimate from this finite test, not a guarantee.
+- Bloom size is theoretical bit-array size, not measured JVM heap usage; HashSet heap usage was not measured.
+- The evaluation is offline and separate from Spark Structured Streaming.
+- Key = device_id|clip_id|tracking_id.
